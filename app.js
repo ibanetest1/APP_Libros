@@ -15,17 +15,29 @@ function leerLibros(c) {
   const lista = [];
   for (const est of c.estanterias) est.baldas.forEach((balda, b) => {
     const filas = Array.isArray(balda) ? { delante: balda } : balda;
-    for (const fila of ['delante', 'detras']) (filas[fila] ?? []).forEach((l, i) => lista.push({
-      ...l, est, balda: b + 1, fila, doble: !!filas.detras?.length, pos: i + 1, n: lista.length,
-      texto: normal(`${l.titulo} ${l.autor ?? ''} ${l.tema ?? ''}`),
-    }));
+    for (const fila of ['delante', 'detras']) {
+      const cosas = filas[fila] ?? [];
+      const hayPilas = cosas.some(c => c.pila);
+      let dePie = 0, pilas = 0;
+      const anadir = (l, pila, pos) => lista.push({
+        ...l, est, balda: b + 1, fila, doble: !!filas.detras?.length, hayPilas, pila, pos, n: lista.length,
+        texto: normal(`${l.titulo} ${l.autor ?? ''} ${l.tema ?? ''}`),
+      });
+      for (const c of cosas) {
+        if (c.pila) { pilas++; c.pila.forEach((l, i) => anadir(l, pilas, i + 1)); }
+        else anadir(c, 0, ++dePie);
+      }
+    }
   });
   return lista;
 }
 
 const salaDe = est => casa.salas.find(s => s.id === est.sala);
-const sitio = l => `${salaDe(l.est).nombre}, estantería ${l.est.id}, balda ${l.balda}, `
-  + `${l.pos}.º por la izquierda${l.doble ? (l.fila === 'detras' ? ', fila de detrás' : ', fila de delante') : ''}`;
+const posicion = l => l.pila ? `${l.pila}.ª pila por la izquierda, ${l.pos}.º desde arriba`
+  : l.hayPilas ? `${l.pos}.º por la izquierda de los que están de pie` : `${l.pos}.º por la izquierda`;
+const sitio = l => [salaDe(l.est).nombre, `estantería ${l.est.numero}`,
+  l.est.baldas.length > 1 && `balda ${l.balda}`, l.doble && (l.fila === 'detras' ? 'fila de detrás' : 'fila de delante'),
+  posicion(l)].filter(Boolean).join(', ');
 
 function buscar(q) {
   const palabras = normal(q).split(/\s+/).filter(Boolean);
@@ -48,8 +60,8 @@ function pintarPlano() {
     }).join('')
     // Los marcos van después de los suelos para que una sala vecina no los tape.
     + casa.salas.map(s => `<g class="sala" data-marco="${esc(s.id)}" pointer-events="none">${caja(s, 'marco')}</g>`).join('')
-    + casa.estanterias.map(e => `<g class="mueble" data-est="${esc(e.id)}" role="button" tabindex="0" aria-label="Estantería ${esc(e.id)}, ${esc(salaDe(e).nombre)}">
-        ${caja(e, '')}<text x="${e.x + e.ancho / 2}" y="${e.y + e.alto / 2}">${esc(e.id)}</text></g>`).join('');
+    + casa.estanterias.map(e => `<g class="mueble" data-est="${esc(e.id)}" role="button" tabindex="0" aria-label="Estantería ${esc(e.numero)}, ${esc(salaDe(e).nombre)}">
+        ${caja(e, '')}<text x="${e.x + e.ancho / 2}" y="${e.y + e.alto / 2}">${esc(e.numero)}</text></g>`).join('');
 }
 
 const boton = (dato, valor, titulo, detalle) =>
@@ -65,7 +77,7 @@ function panelCasa() {
 function panelSala(id) {
   const ests = casa.estanterias.filter(e => e.sala === id);
   return `<button class="volver" data-inicio>Toda la casa</button><h2>${esc(casa.salas.find(s => s.id === id).nombre)}</h2>`
-    + (ests.length ? `<ul class="lista">${ests.map(e => boton('est', e.id, `Estantería ${e.id}${e.nombre ? `: ${e.nombre}` : ''}`,
+    + (ests.length ? `<ul class="lista">${ests.map(e => boton('est', e.id, `Estantería ${e.numero}${e.nombre ? `: ${e.nombre}` : ''}`,
       `${cuantos(e.baldas.length, 'balda', 'baldas')}, ${nLibros(libros.filter(l => l.est === e).length)}`)).join('')}</ul>`
       : '<p>Esta sala todavía no tiene estanterías.</p>');
 }
@@ -73,19 +85,29 @@ function panelSala(id) {
 function panelEstanteria({ id, libro }) {
   const est = casa.estanterias.find(e => e.id === id);
   const suyos = libros.filter(l => l.est === est);
-  const lomos = ls => `<div class="balda">${ls.map(l => `<button class="lomo${l === libro ? ' activa' : ''}" data-libro="${l.n}"
+  const lomo = l => `<button class="lomo${l === libro ? ' activa' : ''}" data-libro="${l.n}"
     style="background:${COLORES[[...l.texto].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7) % COLORES.length]}"
-    aria-label="${esc(l.titulo)}${l.autor ? `, ${esc(l.autor)}` : ''}">${esc(l.titulo)}</button>`).join('') || '<span class="suave">Vacía</span>'}</div>`;
+    aria-label="${esc(l.titulo)}${l.autor ? `, ${esc(l.autor)}` : ''}">${esc(l.titulo)}</button>`;
+  const lomos = ls => {
+    let html = '', pila = 0;
+    for (const l of ls) {
+      if (l.pila !== pila) html += (pila ? '</div>' : '') + (l.pila ? '<div class="pila">' : '');
+      pila = l.pila;
+      html += lomo(l);
+    }
+    return `<div class="balda">${html ? html + (pila ? '</div>' : '') : '<span class="suave">Vacía</span>'}</div>`;
+  };
   return `${$('buscar').value.trim() ? '<button class="volver" data-resultados>Volver a los resultados</button>'
       : `<button class="volver" data-sala="${esc(est.sala)}">${esc(salaDe(est).nombre)}</button>`}`
     + (libro ? `<h2>${esc(libro.titulo)}</h2><p>${esc(libro.autor || 'Autor sin identificar')}${libro.tema ? `. ${esc(libro.tema)}` : ''}</p>
         <p class="sitio">${esc(sitio(libro))}</p>${libro.dudoso ? '<p>El lomo no se leía bien: conviene revisar este dato.</p>' : ''}`
-      : `<h2>Estantería ${esc(est.id)}</h2><p>${esc(est.nombre || salaDe(est).nombre)}, ${nLibros(suyos.length)}</p>`)
+      : `<h2>Estantería ${esc(est.numero)}</h2><p>${esc(est.nombre || salaDe(est).nombre)}, ${nLibros(suyos.length)}</p>`)
     + est.baldas.map((_, b) => {
       const de = f => suyos.filter(l => l.balda === b + 1 && l.fila === f);
       const detras = de('detras');
-      return `<h3>Balda ${b + 1}${detras.length ? ', delante' : ''}</h3>${lomos(de('delante'))}`
-        + (detras.length ? `<h3>Balda ${b + 1}, detrás</h3>${lomos(detras)}` : '');
+      const titulo = [est.baldas.length > 1 && `Balda ${b + 1}`, detras.length && 'Delante'].filter(Boolean).join(', ');
+      return `${titulo && `<h3>${titulo}</h3>`}${lomos(de('delante'))}`
+        + (detras.length ? `<h3>${est.baldas.length > 1 ? `Balda ${b + 1}, ` : ''}Detrás</h3>${lomos(detras)}` : '');
     }).join('');
 }
 
@@ -112,7 +134,10 @@ function ver(nueva) {
     if (g.classList.toggle('activa', g.dataset.marco === sala)) [...$('plano').querySelectorAll('[data-marco]')].at(-1).after(g);
   }
   const lomo = $('panel').querySelector('.lomo.activa');
-  if (lomo) lomo.parentElement.scrollLeft = lomo.offsetLeft - lomo.parentElement.offsetLeft - lomo.parentElement.clientWidth / 2;
+  if (lomo) {
+    const balda = lomo.closest('.balda'), a = lomo.getBoundingClientRect(), b = balda.getBoundingClientRect();
+    balda.scrollLeft += a.left + a.width / 2 - b.left - b.width / 2;
+  }
 }
 
 function pulsar(ev) {

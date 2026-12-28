@@ -12,13 +12,15 @@ Las medidas (`x`, `y`, `ancho`, `alto`) comparten una misma cuadrícula, con el 
 
 ```js
 estanterias: [{
-  id: 'A',               // único en la casa
+  id: 'salon-1',         // único en la casa
+  numero: '1',           // lo que se ve en el plano
   sala: 'salon',         // id de la sala
   nombre: 'Junto a la ventana', // opcional
   x: 0.2, y: 0.2, ancho: 4, alto: 0.7,
   baldas: [              // de arriba abajo
     [                    // libros de izquierda a derecha; el orden es la posición
       { titulo: '…', autor: '…', tema: '…', dudoso: true }, // solo el título es obligatorio
+      { pila: [/* … */] }, // libros tumbados, de arriba abajo
     ],
     { delante: [/* … */], detras: [/* … */] }, // balda con doble fila
   ],
