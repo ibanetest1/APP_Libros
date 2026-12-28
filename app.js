@@ -45,23 +45,27 @@ function buscar(q) {
 }
 
 function pintarPlano() {
-  const x0 = Math.min(...casa.salas.map(s => s.x)), y0 = Math.min(...casa.salas.map(s => s.y));
-  const x1 = Math.max(...casa.salas.map(s => s.x + s.ancho)), y1 = Math.max(...casa.salas.map(s => s.y + s.alto));
-  $('plano').setAttribute('viewBox', `${x0 - .15} ${y0 - .15} ${x1 - x0 + .3} ${y1 - y0 + .3}`);
-  const caja = (s, clase) => `<rect class="${clase}" x="${+s.x}" y="${+s.y}" width="${+s.ancho}" height="${+s.alto}"/>`;
+  const xs = casa.salas.flatMap(s => s.puntos.map(p => p[0])), ys = casa.salas.flatMap(s => s.puntos.map(p => p[1]));
+  const x0 = Math.min(...xs), y0 = Math.min(...ys), ancho = Math.max(...xs) - x0, alto = Math.max(...ys) - y0;
+  // Letras y muros se miden en décimas del ancho, para que se vean igual en casas de cualquier tamaño.
+  const u = Math.max(ancho, alto) / 10, m = u * .1;
+  $('plano').setAttribute('viewBox', `${x0 - m} ${y0 - m} ${ancho + 2 * m} ${alto + 2 * m}`);
+  $('plano').style.setProperty('--u', `${u}px`);
+  const caja = (s, clase) => `<polygon class="${clase}" points="${s.puntos.map(p => `${+p[0]},${+p[1]}`).join(' ')}"/>`;
   $('plano').innerHTML = `<defs><pattern id="vetas" width="2.4" height="1" patternUnits="userSpaceOnUse">
       <path d="M0 0H2.4M0 .5H2.4M.6 0V.5M1.8 .5V1" stroke="var(--veta)" stroke-width=".04"/></pattern></defs>`
     + casa.salas.map(s => {
       const n = libros.filter(l => l.est.sala === s.id).length;
       return `<g class="sala" data-sala="${esc(s.id)}" role="button" tabindex="0" aria-label="${esc(s.nombre)}, ${nLibros(n)}">
         ${caja(s, 'suelo')}${caja(s, 'vetas')}
-        <text x="${s.x + s.ancho / 2}" y="${s.y + s.alto / 2}" text-anchor="middle">${esc(s.nombre)}</text>
-        <text class="cuenta" x="${s.x + s.ancho / 2}" y="${s.y + s.alto / 2 + .6}" text-anchor="middle">${nLibros(n)}</text></g>`;
+        <text x="${+s.rotulo[0]}" y="${+s.rotulo[1]}" text-anchor="middle">${esc(s.nombre)}</text>
+        <text class="cuenta" x="${+s.rotulo[0]}" y="${s.rotulo[1] + u * .55}" text-anchor="middle">${nLibros(n)}</text></g>`;
     }).join('')
     // Los marcos van después de los suelos para que una sala vecina no los tape.
     + casa.salas.map(s => `<g class="sala" data-marco="${esc(s.id)}" pointer-events="none">${caja(s, 'marco')}</g>`).join('')
+    + `<g id="pasos">${(casa.pasos ?? []).map(([a, b]) => `<line x1="${+a[0]}" y1="${+a[1]}" x2="${+b[0]}" y2="${+b[1]}"/>`).join('')}</g>`
     + casa.estanterias.map(e => `<g class="mueble" data-est="${esc(e.id)}" role="button" tabindex="0" aria-label="Estantería ${esc(e.numero)}, ${esc(salaDe(e).nombre)}">
-        ${caja(e, '')}<text x="${e.x + e.ancho / 2}" y="${e.y + e.alto / 2}">${esc(e.numero)}</text></g>`).join('');
+        <rect x="${+e.x}" y="${+e.y}" width="${+e.ancho}" height="${+e.alto}" transform="rotate(${+(e.giro ?? 0)} ${e.x + e.ancho / 2} ${e.y + e.alto / 2})"/><text x="${e.x + e.ancho / 2}" y="${e.y + e.alto / 2}">${esc(e.numero)}</text></g>`).join('');
 }
 
 const boton = (dato, valor, titulo, detalle) =>

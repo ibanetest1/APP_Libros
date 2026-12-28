@@ -24,15 +24,16 @@ main{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:36px;pad
 #nota,.suave{color:var(--suave);font-size:15px}
 #nota{margin:8px 0 0}
 .sala,.mueble{cursor:pointer;outline:none}
-.sala rect{fill:var(--suelo);stroke:var(--muro);stroke-width:.16}
+.sala polygon{fill:var(--suelo);stroke:var(--muro);stroke-width:calc(var(--u)*.14)}
+#pasos line{stroke:var(--suelo);stroke-width:calc(var(--u)*.16)}
 .sala .vetas{fill:url(#vetas);stroke:none;pointer-events:none}
-.sala text{fill:var(--ink);font-size:.62px;font-weight:700}
-.sala .cuenta{font-size:.4px;font-weight:400}
+.sala text{fill:var(--ink);font-size:calc(var(--u)*.56);font-weight:700}
+.sala .cuenta{font-size:calc(var(--u)*.38);font-weight:400}
 .sala:hover .marco,.sala:focus-visible .marco,.sala.activa .marco{stroke:var(--foco)}
 .sala .marco{fill:none;pointer-events:none}
 .mueble rect{fill:var(--mueble)}
-.mueble text{fill:light-dark(#fff,#18231d);font-size:.4px;font-weight:700;text-anchor:middle;dominant-baseline:central}
-.mueble:hover rect,.mueble:focus-visible rect{stroke:var(--muro);stroke-width:.1}
+.mueble text{fill:light-dark(#fff,#18231d);font-size:calc(var(--u)*.4);font-weight:700;text-anchor:middle;dominant-baseline:central}
+.mueble:hover rect,.mueble:focus-visible rect{stroke:var(--muro);stroke-width:calc(var(--u)*.08)}
 .mueble.activa rect{fill:var(--foco)}
 .lista{list-style:none;margin:12px 0;padding:0;border-top:1px solid var(--linea)}
 .lista button{display:block;width:100%;text-align:start;background:none;border:0;border-bottom:1px solid var(--linea);border-radius:0;padding:10px 0;cursor:pointer}

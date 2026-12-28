@@ -3,14 +3,17 @@
 (window.CASAS ??= []).push({
   id: 'la-cana',
   nombre: 'LA CAÑA',
-  esquema: true, // la forma y el tamaño de las salas son orientativos
+  esquema: true, // sacado de un croquis a mano: las medidas son orientativas
   salas: [
-    { id: 'salon', nombre: 'Salón', x: 0, y: 0, ancho: 10, alto: 6 },
-    { id: 'pasillo', nombre: 'Pasillo', x: 0, y: 6, ancho: 10, alto: 2.2 },
+    { id: 'salon', nombre: 'Salón', rotulo: [10.85, 5],
+      puntos: [[5.7, 0], [16, 0], [16, 14.8], [9.6, 14.8], [9.6, 9.9], [5.7, 9.9]] },
+    { id: 'pasillo', nombre: 'Pasillo', rotulo: [3.4, 8.6],
+      puntos: [[0, 0], [2.4, 0], [2.4, 7.3], [5.7, 7.3], [5.7, 9.9], [0, 9.9]] },
   ],
+  pasos: [[[5.7, 7.4], [5.7, 9.8]]], // del pasillo al salón
   estanterias: [{
     id: 'pasillo-1', numero: '1', sala: 'pasillo',
-    x: 2, y: 6.12, ancho: 6, alto: 0.45,
+    x: 0.12, y: 4.4, ancho: 0.95, alto: 4.5,
     baldas: [
       [
         { pila: [
@@ -74,7 +77,7 @@
     ],
   }, {
     id: 'salon-tv', numero: 'TV', nombre: 'Debajo de la televisión', sala: 'salon',
-    x: 6.4, y: 0.2, ancho: 3.4, alto: 0.6,
+    x: 13.55, y: 12.95, ancho: 2.2, alto: 1, giro: -45,
     baldas: [
       [
         { titulo: 'Enciclopedia mundial del olivo' },

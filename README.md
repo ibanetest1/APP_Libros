@@ -8,7 +8,10 @@ Es una web sin servidor ni APIs: basta con abrir `index.html`.
 Hay un archivo por casa en `datos/`. Para añadir una casa, copia `datos/la-cana.js`, cambia los datos
 y añade su `<script>` en `index.html`. Con dos o más casas aparece un selector.
 
-Las medidas (`x`, `y`, `ancho`, `alto`) comparten una misma cuadrícula, con el origen arriba a la izquierda.
+Cada sala se dibuja con sus esquinas (`puntos`), así que puede tener cualquier forma; `rotulo` es donde
+va su nombre. `pasos` son los huecos entre salas, cada uno de un punto a otro.
+
+Las medidas (`puntos`, `x`, `y`, `ancho`, `alto`) comparten una misma cuadrícula, con el origen arriba a la izquierda.
 
 ```js
 estanterias: [{
@@ -17,6 +20,7 @@ estanterias: [{
   sala: 'salon',         // id de la sala
   nombre: 'Junto a la ventana', // opcional
   x: 0.2, y: 0.2, ancho: 4, alto: 0.7,
+  giro: -45,             // opcional, en grados
   baldas: [              // de arriba abajo
     [                    // libros de izquierda a derecha; el orden es la posición
       { titulo: '…', autor: '…', tema: '…', dudoso: true }, // solo el título es obligatorio
