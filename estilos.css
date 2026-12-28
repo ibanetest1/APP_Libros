@@ -1,0 +1,47 @@
+:root{color-scheme:light dark;
+  --bg:light-dark(#fff,#17201b);--ink:light-dark(#18231d,#f1f4ea);--suave:light-dark(#55635a,#b0bdb2);
+  --cab:light-dark(#1f5a3d,#123524);--suelo:light-dark(#e9c98f,#6b5128);--veta:light-dark(#d9b474,#7d6033);
+  --muro:light-dark(#18231d,#f1f4ea);--mueble:light-dark(#8a4b22,#c98550);--foco:light-dark(#d81e4a,#ff5c7f);
+  --linea:light-dark(#d5dad2,#3a473f)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Gabarito,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--cab);color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;padding:22px max(16px,calc(50vw - 600px))}
+h1{margin:0;font-size:clamp(32px,6vw,46px);line-height:1.05;font-weight:700}
+h2{margin:0 0 4px;font-size:27px;line-height:1.15}
+h3{margin:20px 0 6px;font-size:17px}
+p{margin:0 0 12px;max-width:62ch}
+input,select,button{font:inherit;color:inherit;min-height:46px;border-radius:8px}
+#buscar{flex:1 1 280px;border:0;padding:0 16px;background:#fff;color:#18231d;color-scheme:light}
+#buscar::placeholder{color:#55635a}
+select{background:transparent;border:1px solid #fff;padding:0 10px}
+option{color:#18231d;background:#fff}
+:focus-visible{outline:3px solid var(--foco);outline-offset:2px}
+main{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:36px;padding:28px max(16px,calc(50vw - 600px)) 48px}
+#mapa{scroll-margin-top:12px}
+#plano{display:block;width:100%;max-height:70vh}
+#nota,.suave{color:var(--suave);font-size:15px}
+#nota{margin:8px 0 0}
+.sala,.mueble{cursor:pointer;outline:none}
+.sala rect{fill:var(--suelo);stroke:var(--muro);stroke-width:.16}
+.sala .vetas{fill:url(#vetas);stroke:none;pointer-events:none}
+.sala text{fill:var(--ink);font-size:.62px;font-weight:700}
+.sala .cuenta{font-size:.4px;font-weight:400}
+.sala:hover .marco,.sala:focus-visible .marco,.sala.activa .marco{stroke:var(--foco)}
+.sala .marco{fill:none;pointer-events:none}
+.mueble rect{fill:var(--mueble)}
+.mueble text{fill:light-dark(#fff,#18231d);font-size:.45px;font-weight:700;text-anchor:middle;dominant-baseline:central}
+.mueble:hover rect,.mueble:focus-visible rect{stroke:var(--muro);stroke-width:.1}
+.mueble.activa rect{fill:var(--foco)}
+.lista{list-style:none;margin:12px 0;padding:0;border-top:1px solid var(--linea)}
+.lista button{display:block;width:100%;text-align:start;background:none;border:0;border-bottom:1px solid var(--linea);border-radius:0;padding:10px 0;cursor:pointer}
+.lista button:hover strong{text-decoration:underline}
+.lista strong,.lista span{display:block}
+.volver{background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
+.sitio{font-size:20px;font-weight:700;color:var(--foco)}
+.balda{display:flex;align-items:flex-end;gap:2px;overflow-x:auto;padding:6px 4px 0;border-bottom:9px solid var(--mueble)}
+.lomo{flex:none;width:44px;height:190px;border:0;border-radius:3px 3px 0 0;color:#fff;padding:8px 0;cursor:pointer;writing-mode:vertical-rl;text-align:start;font-size:14px;line-height:1.15;overflow:hidden}
+.lomo:focus-visible{outline-offset:-4px;outline-color:#fff}
+.lomo.activa{background:var(--foco)!important;color:light-dark(#fff,#18231d);height:212px;font-weight:700}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr);gap:24px;padding-top:20px}#plano{max-height:44vh}}

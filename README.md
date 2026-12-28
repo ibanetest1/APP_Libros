@@ -1,0 +1,28 @@
+# Mapa de libros
+
+Dónde está cada libro de casa: se busca un título o un autor y el plano ilumina su estantería.
+Es una web sin servidor ni APIs: basta con abrir `index.html`.
+
+## Datos
+
+Hay un archivo por casa en `datos/`. Para añadir una casa, copia `datos/la-cana.js`, cambia los datos
+y añade su `<script>` en `index.html`. Con dos o más casas aparece un selector.
+
+Las medidas (`x`, `y`, `ancho`, `alto`) comparten una misma cuadrícula, con el origen arriba a la izquierda.
+
+```js
+estanterias: [{
+  id: 'A',               // único en la casa
+  sala: 'salon',         // id de la sala
+  nombre: 'Junto a la ventana', // opcional
+  x: 0.2, y: 0.2, ancho: 4, alto: 0.7,
+  baldas: [              // de arriba abajo
+    [                    // libros de izquierda a derecha; el orden es la posición
+      { titulo: '…', autor: '…', tema: '…', dudoso: true }, // solo el título es obligatorio
+    ],
+    { delante: [/* … */], detras: [/* … */] }, // balda con doble fila
+  ],
+}]
+```
+
+`dudoso` marca los lomos que no se leían bien en la foto.

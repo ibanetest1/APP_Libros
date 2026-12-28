@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Mapa de libros</title>
+<meta name="claude:search" content="Mapa de los libros de una casa. Se busca un título o un autor y el plano ilumina la estantería donde está, con su balda y posición. También permite recorrer cada sala y ver sus baldas como lomos de libro. Biblioteca digital, catálogo de libros de casa.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<header>
+  <h1 id="nombre"></h1>
+  <label id="otra-casa" hidden>Casa <select id="casa"></select></label>
+  <input id="buscar" type="search" placeholder="Busca un título o un autor" aria-label="Busca un título o un autor" autocomplete="off">
+</header>
+<main>
+  <section id="mapa" aria-label="Plano de la casa">
+    <svg id="plano"></svg>
+    <p id="nota" hidden>Plano orientativo: no está a escala.</p>
+  </section>
+  <section id="panel" aria-live="polite"></section>
+</main>
+<script src="datos/la-cana.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
