@@ -72,5 +72,26 @@
         ] },
       ],
     ],
+  }, {
+    id: 'salon-tv', numero: 'TV', nombre: 'Debajo de la televisión', sala: 'salon',
+    x: 6.4, y: 0.2, ancho: 3.4, alto: 0.6,
+    baldas: [
+      [
+        { titulo: 'Enciclopedia mundial del olivo' },
+        { titulo: 'Transformaciones: la España de los años veinte en los Archivos Fotográficos de Telefónica' },
+        { titulo: 'Sin identificar (lomo roto, acaba en «…ismo, volumen I»)', dudoso: true },
+        { titulo: 'ABC (tomo morado)', dudoso: true },
+        { titulo: 'Perros de caza (Documental en color)' },
+        { titulo: 'Armas de caza (Documental en color)' },
+        { titulo: 'Toros de Iberia', autor: 'Robert Vavra' },
+        { titulo: 'Crónica de España' },
+        { titulo: 'Crónica del siglo XX' },
+        { titulo: 'Historias de caza', autor: 'José Murillo Sánchez', dudoso: true },
+        { titulo: 'Sin identificar (blanco y rojo, tapado por la barra: «Ki… A so… de…»)', dudoso: true },
+        { titulo: 'Sin identificar (lomo negro sin letras)', dudoso: true },
+        { titulo: 'Teatro selecto', autor: 'Jaime Salom' },
+        { titulo: 'Napoleón', autor: 'Emil Ludwig' },
+      ],
+    ],
   }],
 });
